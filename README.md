@@ -1,3 +1,23 @@
+<div align="center">
+
+<img src="docs/banner.png" width="820"/>
+
+**A local-first drafting connector for India's District Courts — Sessions, Civil Judge, and Magistrate.**
+
+Visit the live site: [wolfgangrush.github.io](https://wolfgangrush.github.io)
+
+</div>
+
+<div align="center">
+
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+![Type](https://img.shields.io/badge/type-MCPB%20connector-8A2BE2)
+![Jurisdiction](https://img.shields.io/badge/jurisdiction-India-FF9933)
+![Courts](https://img.shields.io/badge/courts-Sessions%20%C2%B7%20Civil%20Judge%20%C2%B7%20Magistrate-blue)
+
+</div>
+
+
 # wolfgang_rush — District Court Drafting
 
 **MCPB Desktop Extension** for drafting pleadings before District Courts across India.
