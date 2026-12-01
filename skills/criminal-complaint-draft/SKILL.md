@@ -1,13 +1,13 @@
 ---
 name: criminal-complaint-draft
 description: Draft a Private Criminal Complaint before a Magistrate under Section 223 of the Bharatiya Nagarik Suraksha Sanhita 2023 (corresponding to Section 200 of the Code of Criminal Procedure 1973). Used where the complainant prosecutes a cognisable or non-cognisable offence directly before a Magistrate without going through the police. Produces .docx containing the complaint + Statement of Witnesses (Section 225 BNSS / 202 CrPC) skeleton + List of Documents + supporting Affidavit. Auto-fires on "draft criminal complaint" or "draft private complaint" or "draft section 223 bnss complaint" or "magistrate complaint".
-allowed-tools: Read, Write, Edit, Bash, Glob
+allowed-tools: get_case_type_format, get_pleading_base, get_state_exemplar, save_artifact, save_draft_as_docx
 ---
 
 # Private Criminal Complaint — Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends: `skills/_district_pleading_base/SKILL.md` (via `get_pleading_base()`)
+Common rules: `skills/_drafting_common/SKILL.md` (via `get_pleading_base()`)
 
 ## Case-type metadata
 
@@ -110,11 +110,11 @@ exhibit_order:
 
 ## Format reference
 
-🟡 **Place the case-type-specific format text in:**
+The bundled canonical baseline is appended by `get_case_type_format("criminal-complaint")` from:
 ```
-${CLAUDE_PLUGIN_ROOT}/skills/criminal-complaint-draft/format-from-user.md
+skills/criminal-complaint-draft/format-from-user.md
 ```
-Fail-stop until populated.
+Drafter uses this canonical baseline unless the user supplies overrides in the case folder. **No fail-stop.**
 
 ## Falsification triggers
 

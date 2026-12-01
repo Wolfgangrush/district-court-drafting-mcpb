@@ -13,8 +13,8 @@ court_designation_taxonomy:
   civil_junior: "Civil Judge"                          # Delhi: simply "Civil Judge"
   additional_district_judge: "Additional District Judge (ADJ)"
   criminal_apex_district: "Sessions Judge / Principal Sessions Judge"
-  criminal_chief_magistrate: "Chief Metropolitan Magistrate (CMM)"     # Delhi: METROPOLITAN Magistrates
-  criminal_metropolitan: "Metropolitan Magistrate"
+  criminal_chief_magistrate: "Chief Judicial Magistrate (CJM) [post-1-July-2024 under BNSS 2023; formerly Chief Metropolitan Magistrate (CMM) under CrPC]"
+  criminal_first_class: "Judicial Magistrate First Class (JMFC) [post-1-July-2024 under BNSS 2023; formerly Metropolitan Magistrate (MM) under CrPC]"
   family_court_judge: "Family Court Judge"
 
 state_civil_courts_act: |
@@ -44,5 +44,5 @@ font_size_body: 14
 line_spacing: 1.5                                    # 2.0 (double) for matters governed by Delhi HC OS Rules 2018 if filed at District Court analog
 
 notes: |
-  Delhi (NCT) uses METROPOLITAN Magistrate terminology (CMM, MM) for criminal courts — distinct from Judicial Magistrate First Class used in most States. Civil hierarchy is Senior Civil Judge / Civil Judge / Additional District Judge / District Judge. Punjab Courts Act 1918 applies via extension under the Government of Union Territories Act 1963.
+  Under the Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS, effective 1 July 2024), the separate Metropolitan Magistrate / metropolitan area hierarchy was omitted in favour of Chief Judicial Magistrate (CJM) and Judicial Magistrate First Class (JMFC); Chief Metropolitan Magistrate (CMM) and Metropolitan Magistrate (MM) terminology applies only to transitional proceedings governed by the pre-1-July-2024 CrPC regime. Civil hierarchy is Senior Civil Judge / Civil Judge / Additional District Judge / District Judge. Punjab Courts Act 1918 applies via extension under the Government of Union Territories Act 1963.
 ```

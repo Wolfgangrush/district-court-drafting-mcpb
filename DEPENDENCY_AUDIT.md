@@ -10,11 +10,12 @@ This file is the family-level dependency-currency attestation referenced by each
 
 ## Python runtime dependencies
 
-Every plugin in this family declares the same Python-side dependency in its `pyproject.toml`:
+This connector declares the following Python dependencies in its `pyproject.toml`:
 
 | Dependency | Pin | Latest on PyPI (2026-06-01) | Status |
 |---|---|---|---|
 | `mcp[cli]` | `>=1.0.0` | `1.27.2` (released 2026-05-29) | ✅ Supported. The `>=1.0.0` floor admits all 1.x releases; `uv` resolves to the latest at install. No CVE-flagged versions in the 1.x line as of audit date. |
+| `python-docx` | `>=1.1.0` | `1.1.2` | ✅ Supported. Used by `fix_docx_tables.py` (invoked by `save_draft_as_docx`) and `build_reference_docx.py`. |
 
 All plugins use the same `uv` server runtime declared in `manifest.json`:
 
@@ -59,13 +60,13 @@ Report findings (or stale audit) to **wolfgangrush@gmail.com** with subject line
 
 ## Per-plugin pin reference
 
-All 14 plugins declare the identical Python dependency set:
+This plugin declares:
 
 ```toml
-dependencies = ["mcp[cli]>=1.0.0"]
+dependencies = ["mcp[cli]>=1.0.0", "python-docx>=1.1.0"]
 ```
 
-Verified across:
+(Other plugins in the family share `mcp[cli]>=1.0.0`:)
 
 1. wolfgang-district-court-drafting
 2. wolfgang-indian-banking-drafting

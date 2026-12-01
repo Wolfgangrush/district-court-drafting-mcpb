@@ -1,13 +1,13 @@
 ---
 name: bnss-313-statement-draft
 description: Draft the Statement of the Accused under Section 351 of the Bharatiya Nagarik Suraksha Sanhita 2023 (corresponding to Section 313 of the Code of Criminal Procedure 1973). The accused's statement recorded after prosecution evidence, where the accused is examined by the court on the incriminating circumstances appearing in the evidence. Produces .docx containing the structured question-by-question response draft + reference to the prosecution evidence + the accused's affirmative version. Auto-fires on "draft 313 statement" or "draft 351 statement" or "draft section 313 statement" or "accused statement bnss".
-allowed-tools: Read, Write, Edit, Bash, Glob
+allowed-tools: get_case_type_format, get_pleading_base, get_state_exemplar, save_artifact, save_draft_as_docx
 ---
 
 # Section 351 BNSS / Section 313 CrPC Statement — Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends: `skills/_district_pleading_base/SKILL.md` (via `get_pleading_base()`)
+Common rules: `skills/_drafting_common/SKILL.md` (via `get_pleading_base()`)
 
 ## What this draft is — and is not
 
@@ -132,11 +132,11 @@ OPENING STATEMENT (where allowed by court)
 
 ## Format reference
 
-🟡 **Place the case-type-specific format text in:**
+The bundled canonical baseline is appended by `get_case_type_format("bnss-313-statement")` from:
 ```
-${CLAUDE_PLUGIN_ROOT}/skills/bnss-313-statement-draft/format-from-user.md
+skills/bnss-313-statement-draft/format-from-user.md
 ```
-Fail-stop until populated.
+Drafter uses this canonical baseline unless the user supplies overrides in the case folder. **No fail-stop.**
 
 ## Falsification triggers
 

@@ -13,8 +13,8 @@ court_designation_taxonomy:
   civil_junior: "Civil Judge, Junior Division"
   additional_district_judge: "Additional District Judge"
   criminal_apex_district: "Sessions Judge"
-  criminal_chief_magistrate: "Chief Judicial Magistrate (CJM) / Chief Metropolitan Magistrate (CMM in Kolkata)"
-  criminal_first_class: "Judicial Magistrate First Class / Metropolitan Magistrate (in Kolkata)"
+  criminal_chief_magistrate: "Chief Judicial Magistrate (CJM) [post-1-July-2024 under BNSS 2023; formerly CMM in Kolkata under CrPC]"
+  criminal_first_class: "Judicial Magistrate First Class (JMFC) [post-1-July-2024 under BNSS 2023; formerly Metropolitan Magistrate in Kolkata under CrPC]"
   small_causes: "Court of Small Causes (Kolkata)"
   family_court_judge: "Family Court Judge"
 
@@ -43,5 +43,5 @@ font_size_body: 14
 line_spacing: 1.5
 
 notes: |
-  Kolkata uses METROPOLITAN Magistrate terminology for criminal courts (CMM/MM) within Kolkata limits; mofussil districts use CJM/JMFC. Court of Small Causes (Kolkata) has separate jurisdiction. Andaman & Nicobar Islands under Calcutta HC jurisdiction with similar District practice.
+  Under BNSS 2023 (effective 1 July 2024), CJM / JMFC designations apply uniformly across West Bengal including Kolkata; Metropolitan Magistrate (CMM/MM) terminology in Kolkata limits applies only to transitional proceedings under the pre-1-July-2024 CrPC regime. Court of Small Causes (Kolkata) has separate jurisdiction. Andaman & Nicobar Islands under Calcutta HC jurisdiction with similar District practice.
 ```

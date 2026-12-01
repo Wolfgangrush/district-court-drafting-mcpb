@@ -1,13 +1,13 @@
 ---
 name: petition-draft
-description: Draft a District Court Petition under specific procedural statutes — Succession Petition (Sections 370-381 Indian Succession Act 1925), Probate Petition (Section 276 ISA), Letters of Administration Petition (Section 273 ISA), Election Petition (Section 81 Representation of the People Act 1951), Matrimonial Petition (HMA Section 13-B for Mutual Divorce / other matrimonial reliefs — extends to Family Court companion skill-pack), Guardianship Petition under the Guardians and Wards Act 1890. Produces .docx containing the petition + Schedule of Assets / Statement of Particulars + Verification + supporting Affidavit. Auto-fires on "draft petition" or "draft succession petition" or "draft probate petition" or "draft matrimonial petition" or "letters of administration petition".
-allowed-tools: Read, Write, Edit, Bash, Glob
+description: Draft a District Court Petition under specific procedural statutes — Succession Petition (Sections 370-381 Indian Succession Act 1925), Probate Petition (Section 276 ISA), Letters of Administration Petition (Section 273 ISA), Matrimonial Petition (HMA Section 13-B for Mutual Divorce / other matrimonial reliefs — extends to Family Court companion skill-pack), Guardianship Petition under the Guardians and Wards Act 1890, or local municipal/panchayat election petitions under applicable State law (note: parliamentary/assembly election petitions under Section 81 of the Representation of the People Act 1951 lie before the High Court under Section 80A RPA 1951, not a District Court). Produces .docx containing the petition + Schedule of Assets / Statement of Particulars + Verification + supporting Affidavit. Auto-fires on "draft petition" or "draft succession petition" or "draft probate petition" or "draft matrimonial petition" or "letters of administration petition".
+allowed-tools: get_case_type_format, get_pleading_base, get_state_exemplar, save_artifact, save_draft_as_docx
 ---
 
 # District Court Petition — Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends: `skills/_district_pleading_base/SKILL.md` (via `get_pleading_base()`)
+Common rules: `skills/_drafting_common/SKILL.md` (via `get_pleading_base()`)
 
 ## Case-type metadata
 
@@ -104,7 +104,7 @@ exhibit_order:
 
 3. **Court Designation must match jurisdiction.** District Court Petitions for Succession / Probate / LoA — District Judge. Matrimonial — Family Court (where established). Drafter verifies via the user's case folder.
 
-4. **Limitation rules differ per statute.** Probate has no fixed limitation but the Court applies the laches doctrine. Succession Certificate similarly. Election Petition has 45-day strict limitation under Section 81(1) RP Act 1951. The Drafter uses the petition-subtype-specific rule.
+4. **Limitation rules differ per statute.** Probate has no fixed limitation but the Court applies the laches doctrine. Succession Certificate similarly. Local municipal/panchayat election petitions carry strict statutory limitation periods under the applicable State municipal/panchayat Act (note: Parliamentary and State Legislature election petitions under Section 81 RPA 1951 lie exclusively before the High Court under Section 80A RPA 1951, not before a District Court). The Drafter uses the petition-subtype-specific rule.
 
 5. **Mutual Consent Petitions: 6-month cooling-off period.** Section 13B(2) HMA 1955 requires a second motion after 6 months and within 18 months of the first motion. The Drafter inserts the placeholder framework for both motions.
 
@@ -112,11 +112,11 @@ exhibit_order:
 
 ## Format reference
 
-🟡 **Place the case-type-specific format text in:**
+The bundled canonical baseline is appended by `get_case_type_format("petition")` from:
 ```
-${CLAUDE_PLUGIN_ROOT}/skills/petition-draft/format-from-user.md
+skills/petition-draft/format-from-user.md
 ```
-Fail-stop until populated.
+Drafter uses this canonical baseline unless the user supplies overrides in the case folder. **No fail-stop.**
 
 ## Falsification triggers
 
@@ -131,7 +131,6 @@ Fail-stop until populated.
 - Guardians and Wards Act 1890 — Sections 4, 7, 8, 17
 - Hindu Marriage Act 1955 — Sections 9, 10, 13, 13B
 - Family Courts Act 1984
-- Representation of the People Act 1951 — Section 81
 - Bharatiya Nagarik Suraksha Sanhita 2023 — Section 144 (corresponding to CrPC Section 125)
 - Cross-validation report `validation-petition.md` (Phase 03)
 

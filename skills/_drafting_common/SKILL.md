@@ -1,6 +1,6 @@
 ---
 name: _drafting_common
-description: Shared reference for all District Court drafting skills in this plugin. Holds the enforcement rules, architecture constraints, District Court AI-use risk context, and standard District Court formatting conventions. NOT invoked directly — referenced from every drafting skill via ${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md.
+description: Shared reference for all District Court drafting skills in this connector. Holds the enforcement rules, architecture constraints, District Court AI-use risk context, and standard District Court formatting conventions. NOT invoked directly — retrieved via get_pleading_base() (from skills/_drafting_common/SKILL.md).
 allowed-tools: []
 ---
 
@@ -55,7 +55,7 @@ These conventions reflect the standard practice of District Courts across India 
 
 ### Civil-side conventions (CPC-governed)
 
-- **Court header:** `IN THE COURT OF [JUDICIAL OFFICER DESIGNATION per state-config.md Section 2] AT [PLACE], DISTRICT [DISTRICT NAME]` — the JUDICIAL OFFICER DESIGNATION value varies by State and is sourced from the user's `<case-folder>/state-config.md`. Examples by State: `THE CIVIL JUDGE, SENIOR DIVISION` (Maharashtra/Karnataka/UP/Bengal-style); `THE SUBORDINATE JUDGE` (Tamil Nadu); `THE SUB COURT` (Kerala); `THE SENIOR CIVIL JUDGE` (AP/TG/Rajasthan/Delhi); `THE SUB JUDGE` (Bihar/Jharkhand/Punjab/Haryana); `THE CIVIL JUDGE CLASS I` (MP/Chhattisgarh). See `${CLAUDE_PLUGIN_ROOT}/state-config/exemplars/` for the validated per-State court designation taxonomy.
+- **Court header:** `IN THE COURT OF [JUDICIAL OFFICER DESIGNATION per state-config.md Section 2] AT [PLACE], DISTRICT [DISTRICT NAME]` — the JUDICIAL OFFICER DESIGNATION value varies by State and is sourced from `get_state_exemplar(state)` (or `<case-folder>/state-config.md` if supplied). Examples by State: `THE CIVIL JUDGE, SENIOR DIVISION` (Maharashtra/UP/Bengal-style); `THE SUBORDINATE JUDGE` (Tamil Nadu); `THE SUB COURT` (Kerala); `THE SENIOR CIVIL JUDGE` (Karnataka/AP/TG/Rajasthan/Delhi); `THE SUB JUDGE` (Bihar/Jharkhand/Punjab/Haryana); `THE CIVIL JUDGE CLASS I` (MP/Chhattisgarh). See `get_state_exemplar(state)` (`state-config/exemplars/`) for the validated per-State court designation taxonomy.
 - **Case number line:** `[SUIT / REGULAR CIVIL SUIT / SPECIAL CIVIL SUIT / MISCELLANEOUS CIVIL APPLICATION] NO. _____ OF [YEAR]`
 - **Parties separator:** `...VERSUS...` (preferred) or `///VERSUS///` (acceptable in some State practices)
 - **Section heads:** Title Case bold (e.g., `Statement of Facts`, `Particulars of Claim`, `Cause of Action`, `Limitation`, `Court-Fee`, `Jurisdiction`, `Verification`)
@@ -123,26 +123,26 @@ For District Court criminal pleadings, the structure adjusts per the case-type (
 ## OUTPUT FORMAT
 
 - **File type:** `.docx` (so the user can open in Word and apply tracked-changes review)
-- **Conversion tool:** pandoc with a `reference.docx` template; fallback to python-docx
-- **Output filename convention:** `<case-type>_draft-v<N>_<YYYY-MM-DD>.docx`
-- **NEVER overwrite an existing draft.** Each run produces a new versioned file.
+- **Conversion tool:** `save_draft_as_docx` (pandoc with `reference.docx` and `fix_docx_tables.py`)
+- **Output filename convention:** `draft-v1.md` / `draft-v1.docx`, `draft-v2.md` / `draft-v2.docx`, `final-draft.md` / `final-draft.docx` inside `<case-folder>/`
+- **NEVER overwrite an earlier stage's draft** (`draft-v1` is preserved when `draft-v2` and `final-draft` are created).
 
 ## RECOVERY / AUDIT
 
-The audit chain: `case-facts.md` → `format-shell.md` → `draft-v1.docx` → `verification-report.md` → `draft-v2.docx` → `opposing-notes.md` → `final-draft.docx`. Every file timestamped. Every input listed in `case-facts.md` Section 1. Every fact in the final draft traces to the case folder.
+The audit chain: `case-facts.md` → `format-shell.md` → `draft-v1.md/docx` → `verification-report.md` → `draft-v2.md/docx` → `opposing-notes.md` → `final-draft.md/docx`. Every file timestamped. Every input listed in `case-facts.md` Section 1. Every fact in the final draft traces to the case folder.
 
 
 ---
 
-## v0.2.1 RENDER DISCIPLINE (load-bearing — Drafter must follow)
+## Render Discipline (load-bearing — Drafter must follow)
 
-**Pandoc + reference.docx + post-pandoc fix script.** The Drafter writes Markdown using the heading discipline below. Pandoc converts the Markdown to `.docx` using the SHIPPED reference.docx at `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/reference.docx` — pre-customised with locked Word styles matching the filing-grade Bombay HC convention (extracted from an actual filed Second Appeal pleading):
+**`save_draft_as_docx` (pandoc + `reference.docx` + `fix_docx_tables.py`).** The Drafter writes Markdown using the heading discipline below and calls `save_draft_as_docx(markdown_text, output_path)`. Pandoc converts the Markdown to `.docx` using the bundled `reference.docx` at `skills/_district_pleading_base/reference.docx` — configured for District Court conventions (per `FORMATTING.md`):
 
 - **Body (Normal)** — TNR 14pt, 1.5 line spacing, justified, 0.5cm first-line indent
-- **Heading 1** — TNR 14pt **bold + centered** (NOT underlined) — for the Court / Forum / Tribunal header line and the case-number line
-- **Heading 2** — TNR 14pt **bold + UNDERLINED + centered + letter-spacing** — for spaced section headers (`F A C T S`, `G R O U N D S`, `P R A Y E R`, `I N D E X`, `S Y N O P S I S`, `L I S T   O F   A N N E X U R E S`, `V E R I F I C A T I O N`)
-- **Heading 3** — TNR 14pt **bold + UNDERLINED + centered** — for unspaced section headers (`SUBSTANTIAL QUESTIONS OF LAW`, `ACTS & RULES`, `CITATIONS`) and statutory opening (`WRIT PETITION UNDER ARTICLE 226 …`)
-- **Heading 4** — TNR 14pt **bold + UNDERLINED + left-aligned** — for left-anchored bold-underlined headings (`MOST RESPECTFULLY SHEWETH:`)
+- **Heading 1** — TNR 14pt **bold + centered** (NOT underlined) — for the Court header line and the case-number line
+- **Heading 2** — TNR 14pt **bold + centered** (Title Case, unspaced per `FORMATTING.md`) — for section headers (`Statement of Facts`, `Grounds`, `Prayer`, `Index`, `Synopsis`, `List of Exhibits`, `Verification`)
+- **Heading 3** — TNR 14pt **bold + UNDERLINED + centered** — for sub-headers (`Jurisdiction, Limitation & Court-Fee`, `Acts & Rules`, `Citations`) and statutory opening (`SUIT FOR SPECIFIC PERFORMANCE UNDER SECTION 10 OF THE SPECIFIC RELIEF ACT, 1963` …)
+- **Heading 4** — TNR 14pt **bold + UNDERLINED + left-aligned** — for left-anchored bold-underlined headings (`Most Humbly Sheweth:`)
 - **Tables** — `tblLayout = fixed`; first row bold centered; cell margins locked
 
 ### Markdown heading mapping
@@ -150,9 +150,9 @@ The audit chain: `case-facts.md` → `format-shell.md` → `draft-v1.docx` → `
 | Markdown | Rendered as | Used for |
 |---|---|---|
 | `# Heading 1` | Bold centered (no underline) | Court header line; case-number line; cover-page anchors |
-| `## Heading 2` | Bold centered UNDERLINED with letter-spacing | Spaced section headers (`## F A C T S`, `## G R O U N D S`, `## P R A Y E R`, `## I N D E X`, `## S Y N O P S I S`, `## L I S T   O F   A N N E X U R E S`, `## V E R I F I C A T I O N`) |
-| `### Heading 3` | Bold centered UNDERLINED | Unspaced section headers + statutory opening |
-| `#### Heading 4` | Bold left UNDERLINED | `#### MOST RESPECTFULLY SHEWETH:` |
+| `## Heading 2` | Bold centered (Title Case) | Section headers (`## Statement of Facts`, `## Grounds`, `## Prayer`, `## Index`, `## Synopsis`, `## List of Exhibits`, `## Verification`) |
+| `### Heading 3` | Bold centered UNDERLINED | Sub-headers + statutory opening |
+| `#### Heading 4` | Bold left UNDERLINED | `#### Most Humbly Sheweth:` |
 | Body paragraph | TNR 14pt justified 1.5 spacing 0.5cm first-line indent | Everything else |
 | `**Bold inline**` | Bold | Property descriptors / annexure markers / key terms inline within Facts narrative |
 
@@ -160,70 +160,29 @@ The audit chain: `case-facts.md` → `format-shell.md` → `draft-v1.docx` → `
 
 Facts and Grounds paragraphs use **BOLD NUMBERS**: `**1.**`, `**2.**`, `**3.**` followed by a tab + body. Renders as the gold-standard pleading layout.
 
-### Two-step pandoc command (Step 2 is NON-NEGOTIABLE)
+### Pandoc + Table-Width Fix (automated in `save_draft_as_docx`)
 
-```bash
-# Step 1 — pandoc → .docx with locked Word styles
-pandoc draft-v1.md -o draft-v1.docx \
-  --reference-doc="${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/reference.docx" \
-  --from=markdown+pipe_tables+raw_tex
-
-# Step 2 — force table column widths
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/fix_docx_tables.py" draft-v1.docx
-```
-
-Step 2 forces column widths on every table — 5-col (Sr.No / Annx / Particulars / Date / Pgs) = 8/8/60/14/10; 4-col = 10/10/65/15; 3-col = 10/75/15; 2-col Dates–Events = 18/82. Locks first-row bold + centered + vertically-centered cells. **Skipping the fix script reproduces the v0.2.0 Index-table defect (Sr.No / Annx columns stacking vertically).**
-
-Do NOT auto-generate a fresh reference.docx in the case folder. Use the shipped one or a `<case-folder>/reference.docx` override.
+`save_draft_as_docx` automatically runs `pandoc` with `--from=markdown+pipe_tables+raw_tex` and `--reference-doc` pointing to the bundled `reference.docx`, and runs `fix_docx_tables.py` to force column widths on every table — 5-col (Sr.No / Exh / Particulars / Date / Pgs) = 8/8/60/14/10; 4-col = 10/10/65/15; 3-col = 10/75/15; 2-col Dates–Events = 18/82 — and lock first-row bold + centered + vertically-centered cells.
 
 ### Cover-page discipline
 
-INDEX, SYNOPSIS, LIST OF ANNEXURES each begin on a new page (`\newpage` in Markdown) and carry ONLY: forum header (`#`) + case-number line (`#`) + short cause-title (Petitioner short name `///VERSUS///` Respondent short name) + section header (`##`) + table + Counsel block. DO NOT repeat the full party address block on cover pages.
+INDEX, SYNOPSIS, LIST OF EXHIBITS each begin on a new page (`\newpage` in Markdown) and carry ONLY: forum header (`#`) + case-number line (`#`) + short cause-title (Plaintiff/Petitioner short name `...VERSUS...` Defendant/Respondent short name) + section header (`##`) + table + Counsel block. DO NOT repeat the full party address block on cover pages.
 
-### Pipeline-optionality (advocate-cost discipline)
+### Mandatory six-stage pipeline
 
-The full 6-agent pipeline (Reader → Format → Drafter → Verifier → Refiner → Overseer) is **NOT** mandatory. Only the first three stages are required to produce a filing-grade draft. Stages 4–6 are OPTIONAL QC layers the advocate explicitly invokes. Default exit point is here, after Drafter (~280K tokens). Full pipeline ~600K tokens — disproportionate for routine pleadings.
-
-When `draft-v1.docx` is written, the Drafter's job is complete. The advocate decides whether to invoke the QC stages.
-
+All six stages (Reader → Format → Drafter → Verifier → Refiner → Overseer) are **mandatory**. Do NOT skip Verifier or Overseer. After `draft-v1.md` and `draft-v1.docx` are saved, proceed through Verifier (`verification-report.md`), Refiner (`draft-v2.md` + `draft-v2.docx`), and Overseer (`opposing-notes.md` + `final-draft.md` + `final-draft.docx`).
 
 ---
 
-## v0.2.2 OUTPUT-PAIRING DISCIPLINE (load-bearing — every agent must follow)
+## MCPB Artifact-Saving Discipline (every agent must follow)
 
-**Every `.md` output artifact MUST be paired with a `.docx`.** Advocates do not natively read Markdown — they read Word. Every pipeline output (case-facts.md from Reader, format-shell.md from Format, draft-v1.md from Drafter, verification-report.md from Verifier, draft-v2.md from Refiner, opposing-notes.md from Overseer) must have a corresponding `.docx` rendered with the same locked Word styles.
+Every pipeline artifact is saved using the MCP tools (`save_artifact` for `.md` files and `save_draft_as_docx` for `.docx` draft files) — never via Bash or standalone scripts:
 
-**This plugin produces pleadings** — the shipped reference.docx is the pleading variant (TNR 14pt 1.5 spacing, Heading 2 bold + UNDERLINED + centered with letter-spacing for the spaced `F A C T S` effect).
-
-### How to produce the paired `.docx`
-
-Every agent runs the shipped helper script as its final post-`.md`-write step:
-
-```bash
-bash "${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/pair_md_to_docx.sh" <output.md>
-```
-
-The helper:
-1. Resolves the reference.docx in `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/reference.docx`
-2. Runs pandoc with `--reference-doc` and `--from=markdown+pipe_tables+raw_tex` to produce the `.docx`
-3. Runs the shipped `fix_docx_tables.py` to force column widths on every table
-
-For overriding (e.g., a per-case-folder reference.docx), pass the reference.docx as the second argument:
-
-```bash
-bash "${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/pair_md_to_docx.sh" \
-    <output.md> <case-folder>/reference.docx
-```
-
-### Per-agent output-pairing map
-
-| Agent | `.md` output | Paired `.docx` |
+| Agent | `.md` output (`save_artifact`) | `.docx` output (`save_draft_as_docx`) |
 |---|---|---|
-| Reader | `case-facts.md` | `case-facts.docx` |
-| Format | `format-shell.md` | `format-shell.docx` |
+| Reader | `case-facts.md` | — |
+| Format | `format-shell.md` | — |
 | Drafter | `draft-v1.md` | `draft-v1.docx` |
-| Verifier | `verification-report.md` | `verification-report.docx` |
+| Verifier | `verification-report.md` | — |
 | Refiner | `draft-v2.md` | `draft-v2.docx` |
-| Overseer | `opposing-notes.md` + `final-draft.md` | `opposing-notes.docx` + `final-draft.docx` |
-
-Every agent calls `pair_md_to_docx.sh` once for each `.md` it writes. Skipping this step leaves the advocate with `.md` files that cannot be opened natively in Word.
+| Overseer | `opposing-notes.md` + `final-draft.md` | `final-draft.docx` |

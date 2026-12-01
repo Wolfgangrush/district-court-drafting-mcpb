@@ -105,6 +105,8 @@ def lock_all_cells(table):
 
 def fix_table(table):
     n_cols = len(table.columns)
+    if n_cols == 0:
+        return
     if n_cols not in PROFILES:
         # Unknown column count — apply uniform widths
         widths_pct = [100 / n_cols] * n_cols
@@ -118,6 +120,17 @@ def fix_table(table):
     lock_header_row(table)
 
 
+def fix_docx_tables(input_path: Path, output_path: Path | None = None) -> int:
+    """Fix table column widths and header formatting in a rendered .docx file."""
+    target_out = output_path if output_path is not None else input_path
+    doc = Document(str(input_path))
+    table_count = len(doc.tables)
+    for table in doc.tables:
+        fix_table(table)
+    doc.save(str(target_out))
+    return table_count
+
+
 def main():
     if len(sys.argv) < 2:
         print("Usage: fix_docx_tables.py <input.docx> [<output.docx>]")
@@ -125,11 +138,7 @@ def main():
     input_path = Path(sys.argv[1])
     output_path = Path(sys.argv[2]) if len(sys.argv) >= 3 else input_path
 
-    doc = Document(str(input_path))
-    table_count = len(doc.tables)
-    for table in doc.tables:
-        fix_table(table)
-    doc.save(str(output_path))
+    table_count = fix_docx_tables(input_path, output_path)
     print(f"OK · fixed {table_count} table(s) in {output_path}")
 
 

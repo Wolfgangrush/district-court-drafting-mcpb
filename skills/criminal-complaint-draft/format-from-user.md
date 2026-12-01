@@ -97,7 +97,7 @@ It is, therefore, prayed that this Hon'ble Court may kindly be pleased to:
 
 ## Section 7 — Affidavit verification + Advocate Signature Block
 
-(Same patterns as `specific-relief-suit-draft/format-from-user.md` Sections 6-7. Affidavit verification per BNSS Section 297 / CrPC Section 297 — dual citation.)
+(Same patterns as `specific-relief-suit-draft/format-from-user.md` Sections 6-7. Affidavit verification per BNSS Section 333 / CrPC Section 297 — dual citation.)
 
 ---
 

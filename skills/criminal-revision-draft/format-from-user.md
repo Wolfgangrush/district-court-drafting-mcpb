@@ -28,7 +28,7 @@ NON-APPLICANT(S):-
 ```
 1. That by the impugned order dated <DD.MM.YYYY> passed by the learned [Subordinate Court Designation] at [Place] in [Case Type & Number], the learned [Court] [briefly state the impugned outcome — convicted / sentenced / framed charges / rejected discharge / etc.]. A certified copy of the impugned order is annexed herewith and marked as EXHIBIT-A.
 
-2. That the impugned order is NOT an interlocutory order within the meaning of Section 438(2) of the BNSS 2023 (corresponding to Section 397(2) of the CrPC 1973), and revision lies against the said order before this Hon'ble Court under Section 438 read with Section 442 of the BNSS 2023 (corresponding to Sections 397 and 401 of the CrPC 1973).
+2. That the impugned order is NOT an interlocutory order within the meaning of Section 438(2) of the BNSS 2023 (corresponding to Section 397(2) of the CrPC 1973), and revision lies against the said order before this Hon'ble Court under Section 438 read with Section 440 of the BNSS 2023 (corresponding to Sections 397 and 399 of the CrPC 1973).
 ```
 
 ## Section 3 — Facts chronology + Grounds for Revision

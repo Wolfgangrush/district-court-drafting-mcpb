@@ -139,7 +139,7 @@ notes: |
 
 ## How to use this file
 
-1. Pick the right State exemplar from `state-config/exemplars/` (15 major State exemplars provided).
+1. Pick the right State exemplar from `state-config/exemplars/` (16 major State exemplars provided).
 2. Copy to your case folder: `cp state-config/exemplars/<your-state>.md <case-folder>/state-config.md`
 3. Customise the values per your specific court (Pune Sessions vs [bench city] Sessions vs Mumbai City Civil, etc.).
 4. The plugin's Format and Drafter agents read this file alongside the case-type SKILL to render in your State's idiom.

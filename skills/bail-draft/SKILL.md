@@ -1,13 +1,13 @@
 ---
 name: bail-draft
 description: Draft a Regular Bail Application before a District Court / Sessions Court under Section 483 of the Bharatiya Nagarik Suraksha Sanhita 2023 (corresponding to Section 439 of the Code of Criminal Procedure 1973). For an accused already in custody seeking release on bail. Produces .docx containing the application + supporting Affidavit + List of Documents. Auto-fires on "draft bail application" or "draft regular bail" or "draft section 483 bail" or "bail application".
-allowed-tools: Read, Write, Edit, Bash, Glob
+allowed-tools: get_case_type_format, get_pleading_base, get_state_exemplar, save_artifact, save_draft_as_docx
 ---
 
 # Regular Bail Application — Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends: `skills/_district_pleading_base/SKILL.md` (via `get_pleading_base()`)
+Common rules: `skills/_drafting_common/SKILL.md` (via `get_pleading_base()`)
 
 ## Case-type metadata
 
@@ -25,7 +25,8 @@ statutory_authority: |
   (corresponding to Section 439 of the Code of Criminal Procedure, 1973 —
    applicable where the FIR / proceeding was instituted prior to 1 July 2024).
   Read with:
-    · Section 480 BNSS / Section 436 CrPC — bail in bailable offences
+    · Section 478 BNSS / Section 436 CrPC — bail in bailable offences
+    · Section 480 BNSS / Section 437 CrPC — bail in non-bailable offences (Magistrate)
     · Section 481 BNSS / Section 441 CrPC — bond and surety
     · Section 482 BNSS / Section 438 CrPC — anticipatory bail (separate skill)
     · Article 21 of the Constitution of India — personal liberty
@@ -110,11 +111,11 @@ exhibit_order:
 
 ## Format reference
 
-🟡 **Place the case-type-specific format text in:**
+The bundled canonical baseline is appended by `get_case_type_format("bail")` from:
 ```
-${CLAUDE_PLUGIN_ROOT}/skills/bail-draft/format-from-user.md
+skills/bail-draft/format-from-user.md
 ```
-Fail-stop until populated.
+Drafter uses this canonical baseline unless the user supplies overrides in the case folder. **No fail-stop.**
 
 ## Falsification triggers
 
@@ -125,8 +126,8 @@ Fail-stop until populated.
 
 ## Provenance
 
-- Bharatiya Nagarik Suraksha Sanhita 2023 — Sections 480, 481, 482, 483
-- Code of Criminal Procedure 1973 — Sections 436, 438, 439, 441 (transitional)
+- Bharatiya Nagarik Suraksha Sanhita 2023 — Sections 478, 480, 481, 482, 483
+- Code of Criminal Procedure 1973 — Sections 436, 437, 438, 439, 441 (transitional)
 - Constitution of India — Article 21
 - Gurbaksh Singh Sibbia, Sanjay Chandra, Arnesh Kumar, Satender Kumar Antil (cited as authority; no prose lifted)
 

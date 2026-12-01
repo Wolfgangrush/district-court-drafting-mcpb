@@ -1,13 +1,13 @@
 ---
 name: anticipatory-bail-draft
 description: Draft an Application for Anticipatory Bail before a District Court / Sessions Court under Section 482 of the Bharatiya Nagarik Suraksha Sanhita 2023 (corresponding to Section 438 of the Code of Criminal Procedure 1973). For a person apprehending arrest who seeks pre-arrest bail. Produces .docx containing the application + supporting Affidavit + List of Documents. Auto-fires on "draft anticipatory bail" or "draft section 482 bail" or "ABA draft" or "pre-arrest bail".
-allowed-tools: Read, Write, Edit, Bash, Glob
+allowed-tools: get_case_type_format, get_pleading_base, get_state_exemplar, save_artifact, save_draft_as_docx
 ---
 
 # Anticipatory Bail Application — Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends: `skills/_district_pleading_base/SKILL.md` (via `get_pleading_base()`)
+Common rules: `skills/_drafting_common/SKILL.md` (via `get_pleading_base()`)
 
 ## Case-type metadata
 
@@ -114,11 +114,11 @@ exhibit_order:
 
 ## Format reference
 
-🟡 **Place the case-type-specific format text in:**
+The bundled canonical baseline is appended by `get_case_type_format("anticipatory-bail")` from:
 ```
-${CLAUDE_PLUGIN_ROOT}/skills/anticipatory-bail-draft/format-from-user.md
+skills/anticipatory-bail-draft/format-from-user.md
 ```
-Fail-stop until populated.
+Drafter uses this canonical baseline unless the user supplies overrides in the case folder. **No fail-stop.**
 
 ## Falsification triggers
 

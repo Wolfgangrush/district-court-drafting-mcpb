@@ -61,7 +61,7 @@ IN THE COURT OF THE [Judicial Officer Designation] AT [Place], DISTRICT [Distric
   R/o: [Address]                                ... Defendant
 ```
 
-The Judicial Officer Designation varies by State. **Pick the one that matches your `state-config.md` — see `${CLAUDE_PLUGIN_ROOT}/state-config/exemplars/` for the correct designation taxonomy per State.**
+The Judicial Officer Designation varies by State. **Pick the one that matches `get_state_exemplar(state)` (bundled under `state-config/exemplars/`) or `<case-folder>/state-config.md` if supplied.**
 
 Civil hierarchy by State (illustrative, not exhaustive):
 
@@ -83,8 +83,8 @@ Civil hierarchy by State (illustrative, not exhaustive):
 
 Criminal hierarchy across most States:
 - Sessions Judge / Additional Sessions Judge (sessions trial)
-- Chief Judicial Magistrate (CJM) — or **Chief Metropolitan Magistrate (CMM)** in metropolitan areas (Mumbai, Kolkata, Chennai, Delhi)
-- Judicial Magistrate First Class (JMFC) — or **Metropolitan Magistrate (MM)** in metropolitan areas
+- Chief Judicial Magistrate (CJM) — uniform designation under BNSS 2023 effective 1 July 2024 (formerly Chief Metropolitan Magistrate (CMM) in metropolitan areas — Mumbai, Kolkata, Chennai, Delhi — under the pre-July-2024 CrPC regime)
+- Judicial Magistrate First Class (JMFC) — uniform designation under BNSS 2023 effective 1 July 2024 (formerly Metropolitan Magistrate (MM) in metropolitan areas under the pre-July-2024 CrPC regime)
 - Judicial Magistrate Second Class (where established)
 
 Specialised courts:
@@ -174,7 +174,7 @@ Statutory basis: Schedule [Schedule Number] of the [State Court-Fees Act, Year]
 (e.g., Schedule I, Article 1 of the Bombay Court-Fees Act, 1959, as amended)
 ```
 
-Each State has its own Court-Fees Act. The user's `state-config.md` Section 4 (`state_court_fees_act` + `default_court_fee_schedule_citation`) supplies the exact citation. See `${CLAUDE_PLUGIN_ROOT}/state-config/exemplars/` for validated per-State exemplars:
+Each State has its own Court-Fees Act. Use `get_state_exemplar(state)` (bundled under `state-config/exemplars/`) or the user's `<case-folder>/state-config.md` Section 4 (`state_court_fees_act` + `default_court_fee_schedule_citation`) for the exact citation:
 
 | State group | Court-Fees Act |
 |---|---|
@@ -235,7 +235,7 @@ Where the suit is filed within the limitation window — verbatim block. Where f
 
 ## 8. Hard rules (inherited from `_drafting_common`)
 
-All rules from `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md` apply, plus the District-Court-specific rules above. The CPC discipline (verification, court-fee, jurisdiction, limitation, schedule of property) is non-negotiable for civil-side pleadings.
+All rules from `skills/_drafting_common/SKILL.md` (returned by `get_pleading_base()`) apply, plus the District-Court-specific rules above. The CPC discipline (verification, court-fee, jurisdiction, limitation, schedule of property) is non-negotiable for civil-side pleadings.
 
 ---
 
@@ -263,20 +263,20 @@ This base file was authored fresh in May 2026 with reference only to:
 - Public-domain procedural textbooks (citation-only, no verbatim copy)
 - Cross-validation reports `validation-specific-relief.md`, `validation-plaint-ws.md`, `validation-application.md`, `validation-pleadings.md`, `validation-criminal-pleadings.md` from the India-Legal Corpus Pipeline Phase 03
 
-No drafted prose from any external source has been transcribed into this file. The author certifies compliance with the NOTICE.md doctrine of this plugin.
+No drafted prose from any external source has been transcribed into this file. The author certifies compliance with the original-authoring and provenance rules of this plugin (see `_drafting_common/SKILL.md` and `PRIVACY.md`).
 
 
 ---
 
-## v0.2.1 RENDER DISCIPLINE (load-bearing — Drafter must follow)
+## Render Discipline (load-bearing — Drafter must follow)
 
-**Pandoc + reference.docx + post-pandoc fix script.** The Drafter writes Markdown using the heading discipline below. Pandoc converts the Markdown to `.docx` using the SHIPPED reference.docx at `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/reference.docx` — pre-customised with locked Word styles matching the filing-grade Bombay HC convention (extracted from an actual filed Second Appeal pleading):
+**`save_draft_as_docx` (pandoc + `reference.docx` + `fix_docx_tables.py`).** The Drafter writes Markdown using the heading discipline below and calls `save_draft_as_docx(markdown_text, output_path)`. The tool converts the Markdown to `.docx` using the bundled `reference.docx` at `skills/_district_pleading_base/reference.docx` — configured for District Court conventions (per `FORMATTING.md`):
 
 - **Body (Normal)** — TNR 14pt, 1.5 line spacing, justified, 0.5cm first-line indent
-- **Heading 1** — TNR 14pt **bold + centered** (NOT underlined) — for the Court / Forum / Tribunal header line and the case-number line
-- **Heading 2** — TNR 14pt **bold + UNDERLINED + centered + letter-spacing** — for spaced section headers (`F A C T S`, `G R O U N D S`, `P R A Y E R`, `I N D E X`, `S Y N O P S I S`, `L I S T   O F   A N N E X U R E S`, `V E R I F I C A T I O N`)
-- **Heading 3** — TNR 14pt **bold + UNDERLINED + centered** — for unspaced section headers (`SUBSTANTIAL QUESTIONS OF LAW`, `ACTS & RULES`, `CITATIONS`) and statutory opening (`WRIT PETITION UNDER ARTICLE 226 …`)
-- **Heading 4** — TNR 14pt **bold + UNDERLINED + left-aligned** — for left-anchored bold-underlined headings (`MOST RESPECTFULLY SHEWETH:`)
+- **Heading 1** — TNR 14pt **bold + centered** (NOT underlined) — for the Court header line and the case-number line
+- **Heading 2** — TNR 14pt **bold + centered** (Title Case, unspaced per `FORMATTING.md`) — for section headers (`Statement of Facts`, `Grounds`, `Prayer`, `Index`, `Synopsis`, `List of Exhibits`, `Verification`)
+- **Heading 3** — TNR 14pt **bold + UNDERLINED + centered** — for sub-headers (`Jurisdiction, Limitation & Court-Fee`, `Acts & Rules`, `Citations`) and statutory opening (`SUIT FOR SPECIFIC PERFORMANCE UNDER SECTION 10 OF THE SPECIFIC RELIEF ACT, 1963` …)
+- **Heading 4** — TNR 14pt **bold + UNDERLINED + left-aligned** — for left-anchored bold-underlined headings (`Most Humbly Sheweth:`)
 - **Tables** — `tblLayout = fixed`; first row bold centered; cell margins locked
 
 ### Markdown heading mapping
@@ -284,9 +284,9 @@ No drafted prose from any external source has been transcribed into this file. T
 | Markdown | Rendered as | Used for |
 |---|---|---|
 | `# Heading 1` | Bold centered (no underline) | Court header line; case-number line; cover-page anchors |
-| `## Heading 2` | Bold centered UNDERLINED with letter-spacing | Spaced section headers (`## F A C T S`, `## G R O U N D S`, `## P R A Y E R`, `## I N D E X`, `## S Y N O P S I S`, `## L I S T   O F   A N N E X U R E S`, `## V E R I F I C A T I O N`) |
-| `### Heading 3` | Bold centered UNDERLINED | Unspaced section headers + statutory opening |
-| `#### Heading 4` | Bold left UNDERLINED | `#### MOST RESPECTFULLY SHEWETH:` |
+| `## Heading 2` | Bold centered (Title Case) | Section headers (`## Statement of Facts`, `## Grounds`, `## Prayer`, `## Index`, `## Synopsis`, `## List of Exhibits`, `## Verification`) |
+| `### Heading 3` | Bold centered UNDERLINED | Sub-headers + statutory opening |
+| `#### Heading 4` | Bold left UNDERLINED | `#### Most Humbly Sheweth:` |
 | Body paragraph | TNR 14pt justified 1.5 spacing 0.5cm first-line indent | Everything else |
 | `**Bold inline**` | Bold | Property descriptors / annexure markers / key terms inline within Facts narrative |
 
@@ -294,28 +294,14 @@ No drafted prose from any external source has been transcribed into this file. T
 
 Facts and Grounds paragraphs use **BOLD NUMBERS**: `**1.**`, `**2.**`, `**3.**` followed by a tab + body. Renders as the gold-standard pleading layout.
 
-### Two-step pandoc command (Step 2 is NON-NEGOTIABLE)
+### Pandoc + Table-Width Fix (automated in `save_draft_as_docx`)
 
-```bash
-# Step 1 — pandoc → .docx with locked Word styles
-pandoc draft-v1.md -o draft-v1.docx \
-  --reference-doc="${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/reference.docx" \
-  --from=markdown+pipe_tables+raw_tex
-
-# Step 2 — force table column widths
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/fix_docx_tables.py" draft-v1.docx
-```
-
-Step 2 forces column widths on every table — 5-col (Sr.No / Annx / Particulars / Date / Pgs) = 8/8/60/14/10; 4-col = 10/10/65/15; 3-col = 10/75/15; 2-col Dates–Events = 18/82. Locks first-row bold + centered + vertically-centered cells. **Skipping the fix script reproduces the v0.2.0 Index-table defect (Sr.No / Annx columns stacking vertically).**
-
-Do NOT auto-generate a fresh reference.docx in the case folder. Use the shipped one or a `<case-folder>/reference.docx` override.
+`save_draft_as_docx` automatically runs `pandoc` with `--from=markdown+pipe_tables+raw_tex` and `--reference-doc` pointing to the bundled `reference.docx`, and runs `fix_docx_tables.py` to force column widths on every table — 5-col (Sr.No / Exh / Particulars / Date / Pgs) = 8/8/60/14/10; 4-col = 10/10/65/15; 3-col = 10/75/15; 2-col Dates–Events = 18/82 — and lock first-row bold + centered + vertically-centered cells.
 
 ### Cover-page discipline
 
-INDEX, SYNOPSIS, LIST OF ANNEXURES each begin on a new page (`\newpage` in Markdown) and carry ONLY: forum header (`#`) + case-number line (`#`) + short cause-title (Petitioner short name `///VERSUS///` Respondent short name) + section header (`##`) + table + Counsel block. DO NOT repeat the full party address block on cover pages.
+INDEX, SYNOPSIS, LIST OF EXHIBITS each begin on a new page (`\newpage` in Markdown) and carry ONLY: forum header (`#`) + case-number line (`#`) + short cause-title (Plaintiff/Petitioner short name `...VERSUS...` Defendant/Respondent short name) + section header (`##`) + table + Counsel block. DO NOT repeat the full party address block on cover pages.
 
-### Pipeline-optionality (advocate-cost discipline)
+### Mandatory six-stage pipeline
 
-The full 6-agent pipeline (Reader → Format → Drafter → Verifier → Refiner → Overseer) is **NOT** mandatory. Only the first three stages are required to produce a filing-grade draft. Stages 4–6 are OPTIONAL QC layers the advocate explicitly invokes. Default exit point is here, after Drafter (~280K tokens). Full pipeline ~600K tokens — disproportionate for routine pleadings.
-
-When `draft-v1.docx` is written, the Drafter's job is complete. The advocate decides whether to invoke the QC stages.
+All six stages (Reader → Format → Drafter → Verifier → Refiner → Overseer) are **mandatory**. Do NOT skip Verifier or Overseer. After `draft-v1.md` and `draft-v1.docx` are saved, proceed through Verifier (`verification-report.md`), Refiner (`draft-v2.md` + `draft-v2.docx`), and Overseer (`opposing-notes.md` + `final-draft.md` + `final-draft.docx`).

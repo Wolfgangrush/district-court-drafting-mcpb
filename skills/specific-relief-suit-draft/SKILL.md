@@ -1,13 +1,13 @@
 ---
 name: specific-relief-suit-draft
 description: Draft a Suit for Specific Relief before a District Court — Suit for Specific Performance of an agreement (Section 10 Specific Relief Act 1963), Suit for Declaration of status or right (Section 34), Suit for Perpetual Injunction (Section 38), or Suit for Mandatory Injunction (Section 39). Produces .docx containing Plaint + Schedule of Property + Verification + List of Documents + Vakalatnama placeholder + (optional) Application for Temporary Injunction under Order XXXIX Rules 1 and 2 CPC. Auto-fires on "draft specific performance suit" or "draft injunction suit" or "draft declaration suit" or "specific relief plaint".
-allowed-tools: Read, Write, Edit, Bash, Glob
+allowed-tools: get_case_type_format, get_pleading_base, get_state_exemplar, save_artifact, save_draft_as_docx
 ---
 
 # Suit for Specific Relief — Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends: `skills/_district_pleading_base/SKILL.md` (via `get_pleading_base()`)
+Common rules: `skills/_drafting_common/SKILL.md` (via `get_pleading_base()`)
 
 ## Case-type metadata
 
@@ -24,12 +24,12 @@ court_designation: |
   OR District Judge where the pecuniary value exceeds the Civil Judge limit
   in the relevant State.
 statutory_authority: |
-  Specific Relief Act, 1963 — primarily:
-    · Section 10  — Specific performance of contracts
-    · Section 14  — Contracts not specifically enforceable (negative discipline)
+  Specific Relief Act, 1963 (as amended by the Specific Relief (Amendment) Act, 2018) — primarily:
+    · Section 10  — Specific performance of contracts (mandatory subject to Sections 11(2), 14, and 16)
+    · Section 14  — Contracts not specifically enforceable (substituted 2018)
     · Section 16(c) — Readiness and willingness requirement (mandatory averment)
-    · Section 20  — Discretion of court as to decreeing specific performance
-    · Section 22  — Power to grant alternative relief (refund + interest)
+    · Section 20  — Substituted performance of contract (substituted by 2018 Amendment; pre-2018 judicial discretion omitted)
+    · Section 22  — Power to grant relief for possession, partition, refund of earnest money, etc.
     · Section 34  — Declaration of status or right
     · Section 35  — Effect of declaration
     · Section 38  — Perpetual injunction when granted
@@ -113,7 +113,7 @@ The universal section order from the base applies. Slot-specific notes for Speci
 
 2. **Tender of money clause.** Where the plaintiff's obligation is to pay money (purchase price for sale, premium for lease, etc.), an express averment of tender / readiness to tender is required.
 
-3. **Alternative relief under Section 22.** The Prayer must offer the alternative relief of refund + interest + damages, in case specific performance is refused as a matter of discretion under Section 20.
+3. **Alternative relief under Section 22.** The Prayer must offer the alternative relief of refund of earnest money / deposit + interest (and damages under Section 21 where applicable), in case specific performance is barred under Sections 11(2), 14, or 16 (Note: post-2018 Amendment, specific performance under Section 10 is mandatory subject to those statutory bars rather than general judicial discretion under pre-2018 Section 20).
 
 4. **Court-Fee citation.** The plaint must explicitly state the Court-Fees Act schedule under which the fee is paid. State-specific; the user supplies the State in `format-from-user.md` Section 7.
 
@@ -127,13 +127,13 @@ The universal section order from the base applies. Slot-specific notes for Speci
 
 ## Format reference (case-type prose)
 
-🟡 **Place the case-type-specific format text in the file referenced below.**
+The bundled canonical baseline is appended by `get_case_type_format("specific-relief-suit")` from:
 
 ```
-${CLAUDE_PLUGIN_ROOT}/skills/specific-relief-suit-draft/format-from-user.md
+skills/specific-relief-suit-draft/format-from-user.md
 ```
 
-User pastes preferred style references. **Fail-stop until populated.**
+Drafter uses this canonical baseline unless the user supplies overrides in the case folder. **No fail-stop.**
 
 ## Falsification triggers
 

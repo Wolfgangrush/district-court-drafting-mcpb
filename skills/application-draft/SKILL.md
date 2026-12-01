@@ -1,13 +1,13 @@
 ---
 name: application-draft
 description: Draft a Civil Interlocutory Application before a District Court — Application for Temporary Injunction (Order XXXIX Rules 1 and 2 CPC), Application for Restoration (Order IX Rules 4, 9, 13 CPC), Application for Condonation of Delay (Section 5 Limitation Act 1963), Application for Amendment of Pleadings (Order VI Rule 17 CPC), Application for Appointment of Commission (Order XXVI CPC), Application under Section 151 CPC (inherent powers — fallback). Produces .docx containing the application + supporting Affidavit + Prayer + (where applicable) Statement of Prima Facie Case / Balance of Convenience / Irreparable Loss. Auto-fires on "draft application" or "draft interlocutory" or "draft IA" or "civil application".
-allowed-tools: Read, Write, Edit, Bash, Glob
+allowed-tools: get_case_type_format, get_pleading_base, get_state_exemplar, save_artifact, save_draft_as_docx
 ---
 
 # Civil Interlocutory Application — Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends: `skills/_district_pleading_base/SKILL.md` (via `get_pleading_base()`)
+Common rules: `skills/_drafting_common/SKILL.md` (via `get_pleading_base()`)
 
 ## Case-type metadata
 
@@ -16,7 +16,7 @@ case_type_line: CIVIL APPLICATION
 application_subtypes:
   - TEMPORARY_INJUNCTION       # Order XXXIX Rules 1 and 2 CPC
   - AD_INTERIM_INJUNCTION      # ex parte interim under Order XXXIX Rule 3 proviso
-  - RESTORATION                # Order IX Rules 4 (ex parte decree) / 9 (dismissal for default) / 13 (decree set aside)
+  - RESTORATION                # Order IX Rules 4 (dismissal under Rule 2/3) / 9 (dismissal for plaintiff's default under Rule 8) / 13 (setting aside ex parte decree)
   - CONDONATION_OF_DELAY       # Section 5 Limitation Act 1963
   - AMENDMENT_OF_PLEADINGS     # Order VI Rule 17 CPC
   - APPOINTMENT_OF_COMMISSION  # Order XXVI Rules 9 and 10 CPC (local investigation)
@@ -80,11 +80,11 @@ exhibit_order:
 
 ## Format reference
 
-🟡 **Place the case-type-specific format text in:**
+The bundled canonical baseline is appended by `get_case_type_format("application")` from:
 ```
-${CLAUDE_PLUGIN_ROOT}/skills/application-draft/format-from-user.md
+skills/application-draft/format-from-user.md
 ```
-Fail-stop until populated.
+Drafter uses this canonical baseline unless the user supplies overrides in the case folder. **No fail-stop.**
 
 ## Falsification triggers
 

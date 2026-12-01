@@ -64,8 +64,11 @@ Verify against your practice State before finalising.
 
 ```bash
 pandoc draft-v1.md -o draft-v1.docx \
-  --reference-doc="${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/reference.docx"
+  --reference-doc="skills/_district_pleading_base/reference.docx" \
+  --from=markdown+pipe_tables+raw_tex
 ```
+
+(In the MCPB connector, `save_draft_as_docx` applies `reference.docx` and `fix_docx_tables.py` automatically.)
 
 Pandoc reads the styles from your customised `reference.docx` and applies them to every section of the draft.
 

@@ -1,29 +1,31 @@
 ---
 name: criminal-revision-draft
-description: Draft a Criminal Revision Application before a Sessions Court under Sections 438 and 442 of the Bharatiya Nagarik Suraksha Sanhita 2023 (corresponding to Sections 397 and 401 of the Code of Criminal Procedure 1973). For challenging an order of a subordinate criminal court on grounds of illegality, irregularity, or impropriety in the exercise of jurisdiction. Produces .docx containing the revision + supporting Affidavit + List of Documents. Auto-fires on "draft criminal revision" or "draft revision application" or "section 438 bnss revision" or "criminal revision".
-allowed-tools: Read, Write, Edit, Bash, Glob
+description: Draft a Criminal Revision Application before a Sessions Court under Sections 438 and 440 of the Bharatiya Nagarik Suraksha Sanhita 2023 (corresponding to Sections 397 and 399 of the Code of Criminal Procedure 1973). For challenging an order of a subordinate criminal court on grounds of illegality, irregularity, or impropriety in the exercise of jurisdiction. Produces .docx containing the revision + supporting Affidavit + List of Documents. Auto-fires on "draft criminal revision" or "draft revision application" or "section 438 bnss revision" or "criminal revision".
+allowed-tools: get_case_type_format, get_pleading_base, get_state_exemplar, save_artifact, save_draft_as_docx
 ---
 
 # Criminal Revision Application — Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends: `skills/_district_pleading_base/SKILL.md` (via `get_pleading_base()`)
+Common rules: `skills/_drafting_common/SKILL.md` (via `get_pleading_base()`)
 
 ## Case-type metadata
 
 ```yaml
 case_type_line: CRIMINAL REVISION APPLICATION
-case_short_code: CRA / CRIM. REV.
+case_short_code: CrR / CRIM. REV.
 court_designation: |
-  Sessions Court (BNSS Section 438) — for revisions against orders of
-  Magistrates and other subordinate criminal courts.
-  Alternative: High Court (BNSS Section 442) — concurrent revisional
+  Sessions Court (BNSS Sections 438 and 440) — for revisions against orders
+  of Magistrates and other subordinate criminal courts.
+  Alternative: High Court (BNSS Sections 438 and 442) — concurrent revisional
   jurisdiction; this District plugin's skill handles the Sessions Court
   variant. High Court revisions would route to the High Court plugin.
 statutory_authority: |
-  Sections 438 and 442 of the Bharatiya Nagarik Suraksha Sanhita, 2023
-  (corresponding to Sections 397 and 401 of the Code of Criminal Procedure,
-   1973 — applicable where the proceeding was instituted prior to 1 July 2024).
+  Sections 438 and 440 of the Bharatiya Nagarik Suraksha Sanhita, 2023
+  (corresponding to Sections 397 and 399 of the Code of Criminal Procedure,
+   1973 — applicable where the proceeding was instituted prior to 1 July 2024;
+   Section 440 empowers the Sessions Judge to exercise powers under Section
+   442(1) BNSS / Section 401(1) CrPC).
   Note: Where the order under revision is interlocutory (BNSS Section 438(2) /
   CrPC Section 397(2)), revision does NOT lie. The Drafter halts and prompts
   the user to consider an inherent-powers route or wait until final order.
@@ -93,7 +95,7 @@ exhibit_order:
 
 ## Hard rules (in addition to those inherited)
 
-1. **Dual citation MANDATORY.** Sections 438 / 442 BNSS paired with Sections 397 / 401 CrPC.
+1. **Dual citation MANDATORY.** Sections 438 / 440 BNSS paired with Sections 397 / 399 CrPC.
 
 2. **Interlocutory-order disclaimer.** BNSS Section 438(2) bars revision against interlocutory orders. The Drafter checks the nature of the impugned order and halts if it appears interlocutory; user must confirm before proceeding.
 
@@ -111,11 +113,11 @@ exhibit_order:
 
 ## Format reference
 
-🟡 **Place the case-type-specific format text in:**
+The bundled canonical baseline is appended by `get_case_type_format("criminal-revision")` from:
 ```
-${CLAUDE_PLUGIN_ROOT}/skills/criminal-revision-draft/format-from-user.md
+skills/criminal-revision-draft/format-from-user.md
 ```
-Fail-stop until populated.
+Drafter uses this canonical baseline unless the user supplies overrides in the case folder. **No fail-stop.**
 
 ## Falsification triggers
 
@@ -126,8 +128,8 @@ Fail-stop until populated.
 
 ## Provenance
 
-- Bharatiya Nagarik Suraksha Sanhita 2023 — Sections 438, 442
-- Code of Criminal Procedure 1973 — Sections 397, 401 (transitional)
+- Bharatiya Nagarik Suraksha Sanhita 2023 — Sections 438, 440 (and 442(1) as exercised by Sessions Judge)
+- Code of Criminal Procedure 1973 — Sections 397, 399 (and 401(1) transitional)
 - Limitation Act 1963 — Article 131
 - Munna Devi v. State of Rajasthan (2001) 9 SCC 631 (cited as authority on scope of revision; no prose lifted)
 

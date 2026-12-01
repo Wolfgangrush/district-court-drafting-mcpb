@@ -1,13 +1,13 @@
 ---
 name: plaint-ws-draft
 description: Draft a Plaint (Order VII CPC) or a Written Statement (Order VIII CPC) before a District Court — the core district-court civil pleading. Handles generic civil suits (suits for money, suits for recovery, suits for declaration of title, suits for partition, suits for damages, etc.). Produces .docx containing the pleading + Verification + Court-Fee block + List of Documents + (Plaint) Schedule of Property where applicable + (WS) paragraph-wise traversal. Auto-fires on "draft plaint" or "draft written statement" or "draft ws" or "plaint draft" or "ws draft".
-allowed-tools: Read, Write, Edit, Bash, Glob
+allowed-tools: get_case_type_format, get_pleading_base, get_state_exemplar, save_artifact, save_draft_as_docx
 ---
 
 # Plaint / Written Statement — Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends: `skills/_district_pleading_base/SKILL.md` (via `get_pleading_base()`)
+Common rules: `skills/_drafting_common/SKILL.md` (via `get_pleading_base()`)
 
 ## Case-type metadata
 
@@ -142,11 +142,11 @@ The universal section order from `_district_pleading_base` applies. Plaint vs WS
 
 ## Format reference
 
-🟡 **Place the case-type-specific format text in:**
+The bundled canonical baseline is appended by `get_case_type_format("plaint-ws")` from:
 ```
-${CLAUDE_PLUGIN_ROOT}/skills/plaint-ws-draft/format-from-user.md
+skills/plaint-ws-draft/format-from-user.md
 ```
-Fail-stop until populated.
+Drafter uses this canonical baseline unless the user supplies overrides in the case folder. **No fail-stop.**
 
 ## Falsification triggers
 

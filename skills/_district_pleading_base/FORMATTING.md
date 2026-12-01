@@ -66,7 +66,7 @@ Plain-language formatting reference for `district-court-drafting`. The `state-co
 2. **FIR / Complaint particulars** (where applicable) — FIR number + date + police station + sections invoked
 3. **Custody status of accused** (for bail / anticipatory bail / 313 statement)
 4. **Dual citation** — every reference to CrPC paired with BNSS, every IPC paired with BNS, every IEA paired with BSA
-5. **Verification per CPC Order VI Rule 15** (or per BNSS Section 297 for criminal-specific affidavits)
+5. **Verification per CPC Order VI Rule 15** (or per BNSS Section 333 (corresponding to CrPC Section 297) for criminal-specific affidavits)
 6. **Place + Date + Advocate signature**
 
 ## Vakalatnama
@@ -89,7 +89,7 @@ Plain-language formatting reference for `district-court-drafting`. The `state-co
 - **Bihar / Jharkhand:** "Sub Judge" / "Munsif" (older terminology)
 - **AP / Telangana:** "Senior Civil Judge" / "Junior Civil Judge"
 - **Punjab / Haryana / Chandigarh:** "Senior Sub Judge" / "Sub Judge"; Punjab Courts Act 1918
-- **Delhi (NCT):** "Senior Civil Judge" / "Civil Judge"; "Chief Metropolitan Magistrate" / "Metropolitan Magistrate" terminology for criminal courts
+- **Delhi (NCT):** "Senior Civil Judge" / "Civil Judge"; "Chief Judicial Magistrate" (CJM) / "Judicial Magistrate First Class" (JMFC) under BNSS 2023 effective 1 July 2024 (formerly "Chief Metropolitan Magistrate" / "Metropolitan Magistrate" under CrPC for transitional matters)
 - **Maharashtra / Gujarat / West Bengal / Odisha / UP / Uttarakhand:** "Civil Judge Senior Division / Junior Division" (or parenthetical form in Odisha)
 
 ---

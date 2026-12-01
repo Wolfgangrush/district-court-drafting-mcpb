@@ -1,13 +1,13 @@
 ---
 name: pleadings-draft
 description: Draft a generic civil pleading before a District Court — used for pleading shapes that do not fit the more specific Plaint / WS / Application / Petition / Specific Relief Suit skills. Covers amendment pleadings (Order VI Rule 17 CPC), additional pleadings, reply-rejoinder pleadings, and miscellaneous pleadings filed in the course of a suit. Produces .docx containing the pleading + Verification + List of Documents. Auto-fires on "draft pleading" or "draft amendment pleading" or "draft reply pleading" or "draft rejoinder".
-allowed-tools: Read, Write, Edit, Bash, Glob
+allowed-tools: get_case_type_format, get_pleading_base, get_state_exemplar, save_artifact, save_draft_as_docx
 ---
 
 # Generic Civil Pleading — Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends: `skills/_district_pleading_base/SKILL.md` (via `get_pleading_base()`)
+Common rules: `skills/_drafting_common/SKILL.md` (via `get_pleading_base()`)
 
 ## When to use this skill
 
@@ -82,11 +82,11 @@ exhibit_order:
 
 ## Format reference
 
-🟡 **Place the case-type-specific format text in:**
+The bundled canonical baseline is appended by `get_case_type_format("pleadings")` from:
 ```
-${CLAUDE_PLUGIN_ROOT}/skills/pleadings-draft/format-from-user.md
+skills/pleadings-draft/format-from-user.md
 ```
-Fail-stop until populated.
+Drafter uses this canonical baseline unless the user supplies overrides in the case folder. **No fail-stop.**
 
 ## Falsification triggers
 
